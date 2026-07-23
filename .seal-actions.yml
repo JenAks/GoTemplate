@@ -1,9 +1,9 @@
 meta:
   schema-version: 0.1.0
-  created-on: "2025-12-24T15:28:57Z"
+  created-on: "2026-07-23T08:50:50Z"
   cli-version: 0.2.0
 projects:
-  71F04778E9B956514E25EE3DEBB5A71B57C93AFA_go.mod:
+  gotemplate:
     targets:
       - go.mod
     manager:
@@ -11,18 +11,24 @@ projects:
       name: go
       version: 1.25.1
     overrides:
-      golang.org/x/crypto:
-        0.26.0:
-          use: 0.26.0-sp3
       github.com/golang-jwt/jwt/v4:
         4.5.1:
           use: 4.5.1-sp1
+      golang.org/x/text:
+        0.3.7:
+          use: 0.3.7-sp1
       google.golang.org/protobuf:
         1.31.0:
           use: 1.31.0-sp1
       github.com/sirupsen/logrus:
         1.8.1:
           use: 1.8.1-sp1
+      gopkg.in/square/go-jose.v2:
+        2.5.1:
+          use: 2.5.1-sp1
+      golang.org/x/sys:
+        0.0.0-20211216021012-1d35b9e2eb4e:
+          use: 0.0.0-20211216021012-1d35b9e2eb4e-sp1
       github.com/golang-jwt/jwt/v5:
         5.2.1:
           use: 5.2.1-sp1
