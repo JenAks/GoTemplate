@@ -22,7 +22,8 @@ jobs:
       - name: Download dependencies
         run: go mod download
 
-      - uses: seal-community/cli-action@latest
+      - name: Run Seal fix
+        uses: seal-community/cli-action@latest
         with:
           token: ${{ secrets.SEAL_TOKEN }}
           project: ${{ env.SEAL_PROJECT }}
