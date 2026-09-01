@@ -1,0 +1,35 @@
+name: Seal CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  SEAL_PROJECT: gotemplate
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Download dependencies
+        run: go mod download
+
+      - uses: seal-community/cli-action@latest
+        with:
+          token: ${{ secrets.SEAL_TOKEN }}
+          project: ${{ env.SEAL_PROJECT }}
+          mode: all
+
+      - name: Build
+        run: go build ./...
+
+      - name: Test
+        run: go test ./...
