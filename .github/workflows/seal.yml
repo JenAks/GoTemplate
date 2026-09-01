@@ -6,12 +6,13 @@ on:
   pull_request:
     branches: [main]
 
-env:
-  SEAL_PROJECT: gotemplate
+permissions:
+  contents: read
 
 jobs:
-  build:
+  seal-fix:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -22,12 +23,14 @@ jobs:
       - name: Download dependencies
         run: go mod download
 
-      - name: Run Seal fix
+      - name: Seal fix
         uses: seal-community/cli-action@latest
         with:
           token: ${{ secrets.SEAL_TOKEN }}
-          project: ${{ env.SEAL_PROJECT }}
-          mode: all
+          mode: fix
+          fix_mode: all
+          project: gotemplate
+          target: go.mod
 
       - name: Build
         run: go build ./...
